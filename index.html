@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width" initial-scale="1.0">
+        <link rel="icon" type="image/png" href="favicon.png">
+        <title>Gaza Genocide Awareness</title>
+        <style>
+         *{
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            }
+        body{
+            padding-top:5px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        min-height: 100vh;}
+        nav{
+            display: flex;
+            align-items: center;
+            align-items: stretch;
+            gap: 10px;
+            padding: 6px 12px;
+            background-color: rgb(58, 4, 4);
+            transition:max-height 0.3s ease-out,padding 0.3s ease-out;
+            overflow: hidden;
+            max-height: 200px;
+        }
+        nav.hidden{
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        nav a{
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4px;
+            color: whitesmoke;
+            text-decoration: none;
+            border-right: 1px solid whitesmoke;
+            cursor:pointer;
+        }
+        nav a:last-child{
+            border-right: none;
+        }
+        nav a:hover{
+            background-color: #333;
+        }
+        .toggle-btn{
+            width: 100%;
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding:5px;
+            cursor: pointer;
+            font-size: 10px;
+            border: none;
+            transition: transform 0.3s;
+        }
+        .toggle-btn.rotated{
+            transform: rotate(180deg);
+        }
+        section{
+            min-height: 100vh;
+            width: 100vw;
+            box-sizing: border-box;
+            display: none;
+            padding: 5px;
+        }
+        #situation{
+            display: block;
+            background-color: whitesmoke;
+        }
+        .stats-grid{
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 15px;
+        }
+        .stat-card{
+            background-color: #fff;
+            padding: 5px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 150px;
+        }
+        .stat-card h3{
+            margin: 0 0 10px 0;
+            color: rgb(209, 5, 5);
+            font-size: 24px;
+        }
+        .stat-card p{
+            color: #333333;
+            font-weight: 800;
+        }
+        .marquee-container{
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 10px 0;
+            background-color: rgb(255, 255, 255);
+        }
+        .marquee-track{
+            display:flex;
+            width: max-content;
+            animation: scroll 180s linear infinite;
+        }
+        .marquee-track img, .marquee-track video {
+            height: 250px;
+            width: auto;
+            margin-right: 15px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        @keyframes scroll {
+            0% {transform: translateX(0);}
+            100%{transform: translateX(-50%);}
+        }
+        .video-container{
+             width: 100%;
+            overflow: hidden;
+            padding:85px 0 60px 0;
+            background-color:rgb(255, 243, 222);
+            position: relative;
+        }
+        .video-track{
+            display:flex;
+            align-items: center;
+            gap: 20px;
+            width: max-content;
+            transition:none;
+        }
+        .video-card{
+            width: 340px;
+            flex-shrink: 0;
+            opacity:1;
+            transform: scale(0.85);
+            transition: transform 0.6s ease,box-shadow 0.6 ease;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .video-card.active{
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 10px 25px  rgba(0, 0, 0, .8);
+            z-index: 10;
+        }
+        .video-card video {
+            height: 210px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+       }
+
+       .nav-arrow:hover {
+        background: #000;
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        .latest-updates-section {
+          display: flex;
+          FLex-direction: column;
+          justify-content: flex-start; 
+          padding: 40px 20px;      
+          background-color: #1a1a1a;
+          color: #fff;
+          font-family: sans-serif;
+        }
+        
+        .latest-updates-section h2 {
+          text-align: center;
+          margin-bottom: 30px;
+          color: #e53935;
+          font-size: 2rem;
+       }
+
+       .updates-list {
+          max-width: 800px;
+          margin: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          text-align: left;
+        }
+
+        .update-card {
+          background-color: #262626;
+          padding: 15px;
+          border-right: 4px solid #e53935;
+          transition: transform 0.2s, box-shadow 0.2s;
+          width: 100%;
+          height: auto;
+          box-sizing: border-box;
+          overflow: hidden;
+          direction:ltr;
+          text-align: left;
+        }
+
+        .update-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+       }
+
+       .update-card h3 {
+          margin: 0 0 10px 0;
+          font-size: 1.1rem;
+          line-height: 1.4;
+          overflow: break-word;
+        }
+
+        .update-card p {
+          margin: 0;
+          color: #ccc;
+          font-size: 0.95rem;
+          line-height: 1.6;
+          overflow: break-word;
+       }
+
+       .update-card img{
+          max-width: 200PX;
+          height: auto;
+          display: block;
+          margin-bottom: 10px;
+       }
+
+       .update-date {
+          display: block;
+          margin-top: 10px;
+          font-size: 0.8rem;
+           color: #888;
+        }
+         #support{
+            background-color: hsl(115, 100%, 93%);
+        }
+        .support-graid{
+            display: flex;
+            justify-content: center;
+            margin: 10px;
+            padding: 15;
+            flex-wrap: wrap;
+        }
+        .support-card{
+            background-color: hsl(0, 0%, 100%);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow:0 4 6   rgba(0, 0, 0, .1);
+            text-align: center;
+            min-width: 150px;
+            margin-right: 20px;
+            margin-bottom: 30px;
+            flex: 1;
+            border-right:  3px solid green ;
+            border-left:  3px solid green ;
+        }
+        .support-card img{
+            width: 180px;
+            height: auto;
+            border-radius: 10px;
+        }
+        .remember-graid{
+            background-color: rgb(42, 248, 42);
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 20px 20px;
+        }
+        .remember-card{
+            background-color:  green;
+            border-bottom: 5px solid whitesmoke;
+            border-left: 5px solid whitesmoke;
+            border-right: 3px solid whitesmoke;
+            gap: 5px;
+            padding: 10px;
+            border-radius:8px;
+            flex-direction: column;
+        }
+        .remember-card img{
+            width:65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 3px solid rgb(44, 42, 42);
+            margin: 10px;
+        }
+        #discuss{
+            background-color: #333;
+            border: 20px  solid whitesmoke;
+            width: 100%;
+        }
+        #addPost{
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background-color: #000;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, .3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+
+        }
+        #PostForm{
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, .3);
+            position: fixed;
+            bottom: 90px;
+            right: 35%;
+            width: 300px;
+            z-index: 1000;
+        }
+        #PostForm label{
+            display: block;
+            width: 100%;
+            margin-top: 5px;
+            margin-bottom: 2px;
+        }
+        .form-actions {
+            margin-top: 10px;
+            text-align: center;
+        }
+        .posts-container {
+            width: 100%;
+            max-width: 650px;
+            margin: 30px auto;
+            display: flex;
+           flex-direction: column;
+           gap: 20px;
+           padding: 10px;
+           box-sizing: border-box;
+       }
+
+        .post-card {
+            width: 100%;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.12);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .profile-pic {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #222;
+            flex-shrink: 0;
+        }
+
+        .post-header a {
+            color: #1877f2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .post-content {
+            font-size: 16px;
+            line-height: 1.6;
+             margin: 15px 0;
+             overflow-wrap: anywhere;
+        }
+
+        .post-media {
+            width: 100%;
+            margin-top: 12px;
+            border-radius: 10px;
+            max-height: 450px;
+            object-fit: contain;
+        }
+
+        .post-actions {
+            border-top: 1px solid #ddd;
+            margin-top: 15px;
+            padding-top: 12px;
+            display: flex;
+        }
+
+        .comment-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #f0f2f5;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .comment-btn:hover {
+            background: #e4e6eb;
+        }
+
+        .comments-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .comments-modal {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            height: 75vh;
+            max-height: 600px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .comments-header {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-comments {
+            border: none;
+            background: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .comments-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .comment-item {
+            background: #f0f2f5;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            border-top: 1px solid #ddd;
+        }
+
+        .comment-input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+        }
+
+        .comment-submit {
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav id="navbar">
+                <a href="#situation" onclick="showSection('situation')">The Situation in Gaza</a>
+                <a href="#support" onclick="showSection('support')" >Support & Donate<br>
+                    (Take Action)
+                </a>
+                <a href="#discuss" onclick="showSection('discuss')">Discuss & Share</a>
+            </nav>
+            <button class="toggle-btn" onclick="toggleNav()">▲</button>
+        </header>
+        <section id="situation" >
+            <div class="counter-container" style="color: rgb(209, 5, 5); text-align: center;">
+            <h2 >Time Since the Genocide Started</h2>
+            <h1><div id="chronometer" style="font-size: larger;">Calculating...</div></h1>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="stat-killed">+74,790</h3>
+                    <p>Total Killed</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-injured">+176,336</h3>
+                    <p>Total Injured</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-children">+21,976</h3>
+                    <p>Children Killed </p>
+                </div>
+            </div>
+            <div class="marquee-container">
+                <div class="marquee-track">
+                    <img src="100.jpg" alt="Field update">
+                    <img src="101.jpg" alt="Field update">
+                    <img src="102.jpg" alt="Field update">
+                    <img src="103.jpg" alt="Field update">
+                    <img src="104.jpg" alt="Field update">
+                    <img src="105.jpg" alt="Field update">
+                    <img src="106.jpg" alt="Field update">
+                    <img src="107.jpg" alt="Field update">
+                    <img src="108.jpg" alt="Field update">
+                    <img src="109.jpg" alt="Field update">
+                    <img src="110.jpg" alt="Field update">
+                    <img src="111.jpg" alt="Field update">
+                    <img src="112.jpg" alt="Field update">
+                    <img src="113.jpg" alt="Field update">
+                    <img src="114.jpg" alt="Field update">
+                    <img src="115.jpg" alt="Field update">
+                    <img src="116.jpg" alt="Field update">
+                    <img src="117.jpg" alt="Field update">
+                    <img src="118.jpg" alt="Field update">
+                    <img src="119.jpg" alt="Field update">
+                    <img src="100.jpg" alt="Field update">
+                    <img src="101.jpg" alt="Field update">
+                    <img src="102.jpg" alt="Field update">
+                    <img src="103.jpg" alt="Field update">
+                    <img src="104.jpg" alt="Field update">
+                    <img src="105.jpg" alt="Field update">
+                    <img src="106.jpg" alt="Field update">
+                    <img src="107.jpg" alt="Field update">
+                    <img src="108.jpg" alt="Field update">
+                    <img src="109.jpg" alt="Field update">
+                    <img src="110.jpg" alt="Field update">
+                    <img src="111.jpg" alt="Field update">
+                    <img src="112.jpg" alt="Field update">
+                    <img src="113.jpg" alt="Field update">
+                    <img src="114.jpg" alt="Field update">
+                    <img src="115.jpg" alt="Field update">
+                    <img src="116.jpg" alt="Field update">
+                    <img src="117.jpg" alt="Field update">
+                    <img src="118.jpg" alt="Field update">
+                    <img src="119.jpg" alt="Field update">
+                </div>
+                <div class="video-container">
+                    <button class="nav-arrow prev" onclick="manualScroll(-1)">&#10094;</button>
+                    <button class="nav-arrow next" onclick="manualScroll(1)">&#10095;</button>
+                    <div class="video-track" id="VideoTrack">
+                        <div class="video-card active">
+                            <video src="16.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="23.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="25.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="17.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="1.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="5.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="8.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="9.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="10.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="11.mp4" controls preload="metadata"></video>
+                        </div>
+                         <div class="video-card active">
+                            <video src="16.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="23.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="25.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="17.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="1.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="5.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="8.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="9.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="10.mp4" controls preload="metadata"></video>
+                        </div>
+                        <div class="video-card">
+                            <video src="11.mp4" controls preload="metadata"></video>
+                        </div>
+                 </div>   
+             </div>
+                    <div class="latest-updates-section">
+                        <h2>Last Updates </h2>
+                        <div id="updatesContainer" class="updates-list"></div>
+                    </div>
+            
+        </section>
+        <section id="support" >
+            <div class="support-graid">
+                <div class="support-card">
+                   <h2>Al-Hilal Al-Ahmer</h2>
+                   <a href="https://ngos.megakheir.com/donate/Egyptian-Red-Crescent/Ghazaa/1205?_gl=1*fknpbk*_gcl_au*MTIwMTY5Nzg1My4xNzk1Njk5NTg2*_ga*NTQ3NjMxMzcxLjE3OTU2OTk1ODc.*_ga_54VH2TVK7C*czE3OTU2OTk1ODYkbzEkZzAkdDE3OTU2OTk1ODYkajYwJGwwJGgxNTQwMDY5ODI4">Click Here To Donate</a>
+                   <br>
+                   <img src="127.jpeg" >
+                   <br>
+                   <h4>Hope in Giving</h4>
+                   <p>Your donation today makes a difference in the lives of palestinian familes and provides them with urgent relief</p>
+                </div>
+                <div class="support-card">
+                  <h2>Al-Zakah House</h2>
+                  <a href="https://baitzakat.org.eg/ar/donationprograms">Click Here To Donate</a>
+                  <br>
+                   <img src="126.jpeg">
+                   <br>
+                   <h4>Helping Hands</h4>
+                   <p>Your contribution supportes essential support for the most vulnerable familes </p>
+                </div>
+            </div>
+            <div class="remember-graid">
+                <h2 style="text-align: center;">Don't Forget</h2>
+                <div class="remember-card">
+                    <h4>Duty of Support and Boycott:</h4>
+                    <p>Don't forget the cause,boycott products of companies supporting the occupation to be part of change</p>
+                    <a href="https://play.google.com/store/apps/details?id=hasnaa.ms-tree.qadyaty">Identfy boycotted brands on the go</a>
+                    <br>
+                    <img src="Q5.jpg"><img src="Q1.jpg"><img src="Q2.jpg"><img src="Q3.jpg"><img src="Q4.png">
+                </div>
+                <div class="remember-card">
+                    <h3>Childern and Humanity</h3>
+                    <p>Our childern are a trust; remember their innocence amidst the destruction and support their right to live</p>
+                    <br>
+                    <img src="c1.jpg"> <img src="c2.jpg"> <img src="c3.jpg"> <img src="c4.jpg"> 
+                    <img src="c5.jpg"> <img src="c6.jpg"> 
+                </div>
+                <div class="remember-card">
+                    <h3>Verses from the Holy Quran</h3>
+                    <p style="text-align: center;">◀In the name of Allah,the Most Gracious,the Most Merciful▶</p>
+                    <p>"And never think that Allah is unware of what the wrongdoers do"</p>
+                    <p>Seek solace in His justice and promise of relief</p>
+                </div>
+                </div>
+            </div>
+        </section>
+        <section id="discuss" >
+            <button id="addPost" title="Click to upload your own post">+</button>
+            <form id="PostForm">
+                <div >
+                 <label for="UserName" >
+                    Username:
+                 </label>
+                    <input type="text" id="UserName" name="UserName" placeholder="Enter Your name" >
+                </div>
+                <div >
+                 <label for="AccountLink" >
+                    TikTok profile Link:
+                 </label>
+                    <input type="url" id="AccountLink" name="AccountLink" placeholder="https://www.tiktok.com/@username" >
+                </div>
+                <div >
+                 <label for="TextPost" >
+                    Your Problem / Story / Post:
+                 </label>
+                    <input type="text" id="TextPost" name="TextPost" placeholder="Write Here" >
+                </div>
+                <div >
+                 <label for="VideoPost" >
+                    Upload Video:
+                 </label>
+                    <input type="file" id="VideoPost" name="VideoPost" accept="video/*" >
+                </div>
+                <div >
+                 <label for="PhotoPost" >
+                    Upload Photo:
+                 </label>
+                    <input type="file" id="PhotoPost" name="PhotoPost" accept="image/*" >
+                </div>
+                <div class="form-actions">
+                    <button type="submit">publish</button>
+                </div>
+            </form>
+            <div id="postsContainer" class="posts-container"></div>
+        </section>
+        <script>
+        function showSection(id){
+            let allSections = document.querySelectorAll('section');
+            for(let i=0; i<allSections.length;i++){
+                allSections[i].style.display ='none';
+            }
+            document.getElementById(id).style.display = 'block';
+        }
+        function toggleNav(){           
+            const nav = document.getElementById('navbar');
+            const btn =document.querySelector('.toggle-btn')
+            if(navbar.style.display=='none'){
+            navbar.style.display='flex';
+            btn.textContent='▲';
+            }
+            else{
+                navbar.style.display='none';
+                 btn.textContent='▼';
+            }
+        }
+            function updateTimer(){
+                const startDate= new Date('7 October ,2023 00:00:00').getTime();
+                const now = new Date().getTime();
+                const distance= now - startDate;
+                const days=Math.floor(distance / (1000*60*60*24));
+                const hours=Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+                const minutes=Math.floor((distance % (1000*60*60)) / (1000*60));
+                const seconds=Math.floor((distance % (1000*60)) / 1000);
+                document.getElementById("chronometer").innerHTML=`${days} d : ${hours} h : ${minutes} m : ${seconds} s`;
+            }
+            setInterval(updateTimer,1000);
+            updateTimer();
+            async function fetchGazaStats() {
+            try{
+                const response = await fetch('https://data.techforpalestine.org/api/v2/summary.json');
+                const data = await response.json();
+                console.log(data);
+                document.getElementById('stat-killed').innerText=data.killed.total.toLocaleString()+'+';
+                document.getElementById('stat-injured').innerText=data.injured.total.toLocaleString()+'+';
+                document.getElementById('stat-children').innerText=data.killed.children.toLocaleString()+'+';
+            }
+            catch (error){
+                console.error('Error fetching stats:', error);
+            }
+            }
+            fetchGazaStats();
+            const track=document.getElementById('VideoTrack');
+            const cards=document.querySelectorAll('.video-card')
+            const cardwidth=340;
+            const gap=30;
+            const step=cardwidth+gap;
+            
+            let currentIndex = 0;
+
+            function moveToCard(index,){
+                const centerOffset =(window.innerWidth/2)-(cardwidth/2);
+                const translateX = -(index * step)+centerOffset;
+                track.style.transform='transform 0.5 ease';
+                track.style.transform=`translateX(${translateX}px)`;
+
+                cards.forEach(c=>c.classList.remove('active'));
+                if (cards[index]){
+                    cards[index].classList.add('active');
+                }
+            }
+            
+
+            function manualScroll(direction){
+                currentIndex+=direction;
+                if(currentIndex<0){
+                    currentIndex=0;
+                }
+                else if(currentIndex>=cards.length/2){
+                    currentIndex=cards.length/2-1;
+                }
+                moveToCard(currentIndex);
+            }
+            const videos = document.querySelectorAll('.video-card video');
+            let activeVideo = null;
+
+            videos.forEach((video, idx) => {
+               video.addEventListener('play', () => {
+                  if (activeVideo && activeVideo !== video) {
+                     activeVideo.pause();
+                    }
+                  activeVideo = video;
+                 moveToCard(idx);
+                });
+
+                video.addEventListener('ended', () => {
+                  if (activeVideo === video) {
+                     activeVideo = null;
+                    }
+               });
+           });
+           async function loadUpdates() {
+              const rssUrl = 'https://www.palinfo.com/feed';
+              const container = document.getElementById('updatesContainer');
+  
+              try {
+                  const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+                  const data = await response.json();
+
+                   if (data.status === 'ok') {
+                      container.innerHTML = '';
+                      data.items.slice(0, 10).forEach(item => {
+                         container.innerHTML += `
+                             <div class="update-card">
+                                  <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+                                  <p>${item.description}</p>
+                                  <span class="update-date">${new Date(item.pubDate).toLocaleDateString()}</span>
+                             </div>
+                           `;
+                       });
+                    } else {
+                         container.innerHTML = '<p>Failed to load feed items.</p>';
+                        }
+                } 
+                catch (error) {
+                   console.error('Final attempt error:', error);
+                   container.innerHTML = '<p>Error loading updates.</p>';
+                }
+            }
+            loadUpdates();
+
+            const   addPost=document.getElementById('addPost');
+            const PostForm=document.getElementById('PostForm')
+            addPost.addEventListener('click',function(){
+                if(PostForm.style.display==='none'||PostForm.style.display===''){
+                    PostForm.style.display='flex';
+                    addPost.textContent='×';
+                }
+                else{
+                    PostForm.style.display='none';
+                    addPost.textContent='+';
+                }
+            })
+            
+            const postForm = document.getElementById('PostForm');
+            const postsContainer = document.getElementById('postsContainer');
+
+            if (postForm && postsContainer) {
+                postForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const username = document.getElementById('UserName').value.trim();
+                    const accountLink = document.getElementById('AccountLink').value.trim();
+                    const textPost = document.getElementById('TextPost').value.trim();
+                    const videoFile = document.getElementById('VideoPost')?.files[0];
+                    const photoFile = document.getElementById('PhotoPost')?.files[0];
+
+                    if (!username || !accountLink) {
+                        alert('Please enter your name and TikTok link');
+                        return;
+                    }
+
+                    let profileURL;
+
+                    try {
+                        profileURL = new URL(accountLink);
+
+                        if (!['http:', 'https:'].includes(profileURL.protocol)) {
+                            throw new Error('Invalid URL');
+                        }
+                    } catch {
+                        alert('Please enter a valid TikTok profile link');
+                        return;
+                    }
+
+                    const newPost = document.createElement('div');
+                    newPost.className = 'post-card';
+
+                    const header = document.createElement('div');
+                    header.className = 'post-header';
+
+                    const profile = document.createElement('div');
+                    profile.className = 'profile-pic';
+
+                    const nameLink = document.createElement('a');
+                    nameLink.href = profileURL.href;
+                    nameLink.target = '_blank';
+                    nameLink.rel = 'noopener noreferrer';
+                    nameLink.textContent = username;
+
+                    header.append(profile, nameLink);
+
+                    const content = document.createElement('p');
+                    content.className = 'post-content';
+                    content.textContent = textPost;
+
+                    newPost.append(header, content);
+
+                    if (photoFile) {
+                        if (!photoFile.type.startsWith('image/')) {
+                            alert('Please select an image');
+                            return;
+                        }
+
+                        const photo = document.createElement('img');
+                        photo.src = URL.createObjectURL(photoFile);
+                        photo.className = 'post-media';
+
+                        newPost.appendChild(photo);
+                    }
+
+                    if (videoFile) {
+                        if (!videoFile.type.startsWith('video/')) {
+                            alert('Please select a video');
+                            return;
+                        }
+
+                        const video = document.createElement('video');
+                        video.src = URL.createObjectURL(videoFile);
+                        video.className = 'post-media';
+                        video.controls = true;
+
+                        newPost.appendChild(video);
+                    }
+
+                    const actions = document.createElement('div');
+                    actions.className = 'post-actions';
+
+                    const commentButton = document.createElement('button');
+                    commentButton.className = 'comment-btn';
+                    commentButton.textContent = 'Comments';
+
+                    actions.appendChild(commentButton);
+                    newPost.appendChild(actions);
+
+                    const comments = [];
+
+                    commentButton.addEventListener('click', function() {
+                        openComments(comments);
+                    });
+
+                    postsContainer.prepend(newPost);
+                    postForm.reset();
+                    document.getElementById('PostForm').style.display = 'none';
+                    addPost.textContent = '+';
+                });
+
+                function openComments(comments) {
+                    const overlay = document.createElement('div');
+                    overlay.className = 'comments-overlay';
+
+                    const modal = document.createElement('div');
+                    modal.className = 'comments-modal';
+
+                    const header = document.createElement('div');
+                    header.className = 'comments-header';
+
+                    const title = document.createElement('h3');
+                    title.textContent = 'Comments';
+
+                    const closeButton = document.createElement('button');
+                    closeButton.className = 'close-comments';
+                    closeButton.textContent = '×';
+
+                    header.append(title, closeButton);
+
+                    const list = document.createElement('div');
+                    list.className = 'comments-list';
+
+                    function renderComments() {
+                        list.replaceChildren();
+
+                        comments.forEach(function(comment) {
+                            const item = document.createElement('p');
+                            item.className = 'comment-item';
+                            item.textContent = comment;
+
+                            list.appendChild(item);
+                        });
+                    }
+
+                    renderComments();
+
+                    const form = document.createElement('form');
+                    form.className = 'comment-form';
+
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'comment-input';
+                    input.placeholder = 'Write a comment...';
+                    input.required = true;
+
+                    const sendButton = document.createElement('button');
+                    sendButton.type = 'submit';
+                    sendButton.className = 'comment-submit';
+                    sendButton.textContent = 'Send';
+
+                    form.append(input, sendButton);
+
+                    form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+
+                        const value = input.value.trim();
+
+                        if (!value) return;
+
+                        comments.push(value);
+                        renderComments();
+
+                        input.value = '';
+                        input.focus();
+
+                        list.scrollTop = list.scrollHeight;
+                    });
+
+                    modal.append(header, list, form);
+                    overlay.appendChild(modal);
+
+                    document.body.appendChild(overlay);
+
+                    closeButton.addEventListener('click', function() {
+                        overlay.remove();
+                    });
+
+                    overlay.addEventListener('click', function(e) {
+                        if (e.target === overlay) {
+                            overlay.remove();
+                        }
+                    });
+                }
+            }
+        </script>
+    </body>
+</html>
